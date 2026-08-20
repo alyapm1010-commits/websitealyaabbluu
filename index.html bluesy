@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Blue Biodata 💙</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#075985;
+    background:
+        linear-gradient(
+            180deg,
+            #38bdf8 0%,
+            #7dd3fc 25%,
+            #bae6fd 55%,
+            #e0f7ff 100%
+        );
+}
+
+/* =========================
+   LANGIT
+========================= */
+
+.sky{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+/* Matahari */
+.sun{
+    position:absolute;
+    top:55px;
+    right:9%;
+    width:95px;
+    height:95px;
+    border-radius:50%;
+    background:#fff7ae;
+    box-shadow:
+        0 0 30px #fff7ae,
+        0 0 70px rgba(255,255,255,.7);
+    animation:sunGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes sunGlow{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+
+/* Awan */
+.cloud{
+    position:absolute;
+    width:150px;
+    height:45px;
+    background:rgba(255,255,255,.85);
+    border-radius:50px;
+    filter:blur(.3px);
+    animation:cloudMove 28s linear infinite;
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:rgba(255,255,255,.9);
+    border-radius:50%;
+}
+
+.cloud::before{
+    width:65px;
+    height:65px;
+    left:25px;
+    bottom:15px;
+}
+
+.cloud::after{
+    width:85px;
+    height:85px;
+    right:20px;
+    bottom:10px;
+}
+
+.cloud1{
+    top:100px;
+    left:-180px;
+    animation-duration:30s;
+}
+
+.cloud2{
+    top:220px;
+    left:-200px;
+    transform:scale(.7);
+    animation-duration:40s;
+    animation-delay:5s;
+}
+
+.cloud3{
+    top:370px;
+    left:-200px;
+    transform:scale(.55);
+    animation-duration:35s;
+    animation-delay:10s;
+}
+
+@keyframes cloudMove{
+    from{left:-220px;}
+    to{left:110%;}
+}
+
+/* =========================
+   BUBBLE
+========================= */
+
+.bubble{
+    position:fixed;
+    bottom:-80px;
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,.7);
+    background:rgba(255,255,255,.18);
+    z-index:1;
+    animation:rise 9s linear infinite;
+    pointer-events:none;
+}
+
+.b1{left:8%; animation-delay:1s;}
+.b2{left:20%; width:16px;height:16px;animation-delay:4s;}
+.b3{left:36%; width:32px;height:32px;animation-delay:2s;}
+.b4{left:60%; width:18px;height:18px;animation-delay:6s;}
+.b5{left:78%; width:28px;height:28px;animation-delay:3s;}
+.b6{left:90%; width:14px;height:14px;animation-delay:7s;}
+
+@keyframes rise{
+    0%{
+        transform:translateY(0) scale(.5);
+        opacity:0;
+    }
+    20%{opacity:.8;}
+    100%{
+        transform:translateY(-110vh) scale(1.3);
+        opacity:0;
+    }
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    position:relative;
+    z-index:3;
+    text-align:center;
+    padding:60px 20px 35px;
+    color:white;
+}
+
+header h1{
+    font-size:clamp(35px,8vw,65px);
+    font-weight:800;
+    letter-spacing:2px;
+    text-shadow:
+        0 4px 12px rgba(0,75,130,.3);
+    animation:titleFloat 3s ease-in-out infinite;
+}
+
+header p{
+    margin-top:10px;
+    font-size:18px;
+    color:#e0f7ff;
+    font-weight:500;
+}
+
+@keyframes titleFloat{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    position:relative;
+    z-index:3;
+    width:min(1000px,92%);
+    margin:auto;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    background:rgba(255,255,255,.78);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border:2px solid rgba(255,255,255,.7);
+    border-radius:30px;
+    padding:30px;
+    margin-bottom:25px;
+    box-shadow:
+        0 15px 40px rgba(0,100,180,.15);
+    transition:.35s ease;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:
+        0 20px 50px rgba(0,100,180,.25);
+}
+
+.card-title{
+    color:#0284c7;
+    font-size:25px;
+    margin-bottom:22px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+.photo-area{
+    text-align:center;
+    min-width:180px;
+}
+
+.photo{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid white;
+    box-shadow:
+        0 8px 25px rgba(0,120,200,.3);
+    background:
+        linear-gradient(135deg,#38bdf8,#e0f7ff);
+}
+
+.upload-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 18px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#0284c7,#38bdf8);
+    color:white;
+    cursor:pointer;
+    font-weight:700;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(2,132,199,.3);
+}
+
+.upload-btn:hover{
+    transform:scale(1.06);
+}
+
+#photoInput{
+    display:none;
+}
+
+.profile-info{
+    flex:1;
+}
+
+.name{
+    font-size:34px;
+    color:#0369a1;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.nickname{
+    color:#38a5d9;
+    font-size:16px;
+}
+
+/* =========================
+   BIODATA
+========================= */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+}
+
+.info-box{
+    background:rgba(224,247,255,.75);
+    border-radius:18px;
+    padding:18px;
+    border:1px solid rgba(255,255,255,.8);
+    transition:.3s;
+}
+
+.info-box:hover{
+    transform:scale(1.02);
+    background:#e0f7ff;
+}
+
+.label{
+    font-size:13px;
+    color:#38a5d9;
+    font-weight:700;
+    text-transform:uppercase;
+    margin-bottom:5px;
+}
+
+.value{
+    color:#075985;
+    font-size:17px;
+    font-weight:700;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.content-item{
+    padding:22px;
+    border-radius:22px;
+    background:linear-gradient(
+        135deg,
+        rgba(186,230,253,.7),
+        rgba(255,255,255,.8)
+    );
+    border-left:5px solid #38bdf8;
+    transition:.3s;
+}
+
+.content-item:hover{
+    transform:translateX(6px);
+}
+
+.content-item h3{
+    color:#0284c7;
+    margin-bottom:9px;
+    font-size:19px;
+}
+
+.content-item p{
+    line-height:1.7;
+    color:#075985;
+}
+
+/* =========================
+   MOTTO
+========================= */
+
+.motto{
+    text-align:center;
+    padding:35px 20px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(14,165,233,.9),
+            rgba(56,189,248,.8)
+        );
+    color:white;
+}
+
+.motto h2{
+    color:white;
+}
+
+.motto-text{
+    font-size:24px;
+    font-weight:700;
+    font-style:italic;
+    line-height:1.6;
+    text-shadow:0 3px 8px rgba(0,70,120,.2);
+}
+
+/* =========================
+   DOLPHIN
+========================= */
+
+.dolphin{
+    position:fixed;
+    right:-130px;
+    bottom:70px;
+    font-size:90px;
+    z-index:2;
+    animation:
+        dolphinSwim 15s linear infinite,
+        dolphinJump 2.5s ease-in-out infinite;
+    filter:drop-shadow(0 10px 8px rgba(0,100,180,.2));
+    pointer-events:none;
+}
+
+@keyframes dolphinSwim{
+    0%{
+        right:-130px;
+        transform:scaleX(1);
+    }
+    45%{
+        right:105%;
+        transform:scaleX(1);
+    }
+    50%{
+        right:105%;
+        transform:scaleX(-1);
+    }
+    95%{
+        right:-130px;
+        transform:scaleX(-1);
+    }
+    100%{
+        right:-130px;
+        transform:scaleX(1);
+    }
+}
+
+@keyframes dolphinJump{
+    0%,100%{bottom:65px;}
+    50%{bottom:100px;}
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    position:relative;
+    z-index:3;
+    text-align:center;
+    padding:35px 15px;
+    color:white;
+    font-weight:600;
+}
+
+footer span{
+    color:#fff7ae;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:700px){
+
+    header{
+        padding-top:45px;
+    }
+
+    .card{
+        padding:22px;
+        border-radius:24px;
+    }
+
+    .profile{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .info-grid,
+    .content-list{
+        grid-template-columns:1fr;
+    }
+
+    .name{
+        font-size:27px;
+    }
+
+    .photo{
+        width:150px;
+        height:150px;
+    }
+
+    .dolphin{
+        font-size:60px;
+    }
+
+    .motto-text{
+        font-size:19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     BACKGROUND LANGIT
+========================= -->
+
+<div class="sky">
+
+    <div class="sun"></div>
+
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+    <div class="bubble b5"></div>
+    <div class="bubble b6"></div>
+
+</div>
+
+<!-- Lumba-lumba -->
+<div class="dolphin">🐬</div>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+    <h1>My Blue Biodata 💙</h1>
+    <p>Welcome to my little blue world ☁️🐬</p>
+</header>
+
+
+<div class="container">
+
+    <!-- =========================
+         PROFILE
+    ========================= -->
+
+    <section class="card">
+
+        <div class="profile">
+
+            <div class="photo-area">
+
+                <img
+                    id="profilePhoto"
+                    class="photo"
+                    src="https://via.placeholder.com/300x300.png?text=Your+Photo"
+                    alt="Foto Profil"
+                >
+
+                <label for="photoInput" class="upload-btn">
+                    📷 Tambah Foto
+                </label>
+
+                <input
+                    type="file"
+                    id="photoInput"
+                    accept="image/*"
+                >
+
+            </div>
+
+
+            <div class="profile-info">
+
+                <div class="name" id="displayName">
+                    ALYA PUTRI MAHARANI
+                </div>
+
+                <div class="nickname">
+                    ✨  ✨
+                </div>
+
+                <br>
+
+                <p style="line-height:1.8;">
+                    Hai! Selamat datang di website biodataku.
+                    Ini adalah ruang kecil yang berisi tentang diriku,
+                    hobiku, kegiatanku, dan hal-hal lain tentang diriku. 💙
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         BIODATA
+    ========================= -->
+
+    <section class="card">
+
+        <div class="card-title">
+            🩵 Biodata Diri
+        </div>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <div class="label">Nama</div>
+                <div class="value">Alya Putri Maharani</div>
+            </div>
+
+            <div class="info-box">
+                <div class="label">Kelas</div>
+                <div class="value">XI TKJ 3</div>
+            </div>
+
+            <div class="info-box">
+                <div class="label">No. Absen</div>
+                <div class="value">2</div>
+            </div>
+
+            <div class="info-box">
+                <div class="label">Sekolah</div>
+                <div class="value">SMK NEGERI 1 BLADO</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         RIWAYAT & KELEBIHAN
+    ========================= -->
+
+    <section class="card">
+
+        <div class="card-title">
+            🌊 Tentang Aku
+        </div>
+
+        <div class="content-list">
+
+            <div class="content-item">
+                <h3>🎓 Riwayat Pendidikan</h3>
+                <p>
+                    • <strong>TK</strong>  : TK KUNCUP SARI<br>
+                    • <strong>SD</strong>  : SD NEGERI BLADO 3<br>
+                    • <strong>SMP</strong> : SMP NEGERI 1 BLADO<br>
+                    • <strong>SMK</strong> : SMK NEGERI 1 BLADO
+                </p>
+            </div>
+
+            <div class="content-item">
+                <h3>✨ Kelebihan</h3>
+                <p>
+                    • Kreatif<br>
+                    • Pantang Menyerah<br>
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         HOBI & KEGIATAN
+    ========================= -->
+
+    <section class="card">
+
+        <div class="card-title">
+            🐬 Aktivitas & Kesukaanku
+        </div>
+
+        <div class="content-list">
+
+            <div class="content-item">
+                <h3>🎧 Hobi</h3>
+                <p>
+                    Mendengarkan musik dan Memasak
+                </p>
+            </div>
+
+            <div class="content-item">
+                <h3>🏫 Kegiatan Sekarang</h3>
+                <p>
+                    Mengikuti kegiatan belajar di sekolah
+                    dan mengikuti ekstrakurikuler <strong>PMR WIRA SMKN 1 BLADO</strong>, Di sini aku bisa menambah pengalaman dan juga teman,selain itu saya juga bisa belajar bagaimana cara mengobati luka seseorang
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MOTO
+    ========================= -->
+
+    <section class="card motto">
+
+        <div class="card-title" style="justify-content:center;">
+            ☁️ Moto Hidup ☁️
+        </div>
+
+        <div class="motto-text">
+            " Jangan bandingkan dirimu dengan orang lain, bandingkanlah dirimu dengan yang kemarin.
+            <strong>Be your self</strong>." 💙
+        </div>
+
+    </section>
+
+</div>
+
+
+<footer>
+    Made with 💙 & ☁️ by <span>Alyyabbluu</span> 🐬
+</footer>
+
+
+<script>
+
+/* =================================
+   FOTO TETAP ADA SETELAH REFRESH
+================================= */
+
+const photoInput = document.getElementById("photoInput");
+const profilePhoto = document.getElementById("profilePhoto");
+
+const savedPhoto = localStorage.getItem("myProfilePhoto");
+
+if(savedPhoto){
+    profilePhoto.src = savedPhoto;
+}
+
+photoInput.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    if(!file){
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        profilePhoto.src = e.target.result;
+
+        localStorage.setItem(
+            "myProfilePhoto",
+            e.target.result
+        );
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+/* =================================
+   EFEK PARALLAX SEDERHANA
+================================= */
+
+document.addEventListener("mousemove", function(e){
+
+    const x = (window.innerWidth / 2 - e.clientX) / 50;
+    const y = (window.innerHeight / 2 - e.clientY) / 50;
+
+    const sun = document.querySelector(".sun");
+
+    sun.style.transform =
+        `translate(${x}px, ${y}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
